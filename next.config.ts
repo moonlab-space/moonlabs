@@ -22,12 +22,17 @@ const nextConfig: NextConfig = {
   // One canonical address for SEO: every other hostname redirects to https://moonlab.space.
   async redirects() {
     const others = ["www.moonlab.space", "moonlab.best", "www.moonlab.best", "moonlabs.sikdersmail.workers.dev"];
-    return others.map((host) => ({
-      source: "/:path*",
-      has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
-      destination: "https://moonlab.space/:path*",
-      permanent: true,
-    }));
+    return [
+      ...others.map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
+        destination: "https://moonlab.space/:path*",
+        permanent: true,
+      })),
+      // The share image used to be generated at /opengraph-image; it is a static .jpg now. Old shares and
+      // Google still ask for the old address.
+      { source: "/opengraph-image", destination: "/opengraph-image.jpg", permanent: true },
+    ];
   },
 };
 

@@ -14,6 +14,7 @@ import { serviceDetails } from "@/lib/content/service-details";
 import { serviceSeo } from "@/lib/content/seo-targets";
 import { industryDetails } from "@/lib/content/industries";
 import { guides } from "@/lib/content/guides";
+import { serviceQuestions } from "@/lib/content/search-questions";
 import { plans } from "@/lib/content/company";
 
 export const dynamicParams = false;
@@ -59,14 +60,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const siblings = services.filter((s) => s.category === service.category);
   const position = siblings.indexOf(service);
   const next = siblings[(position + 1) % siblings.length];
-  const relatedGuides = guides.filter((g) => g.services.includes(service.slug)).slice(0, 5);
+  // Guides where this is the main service come first.
+  const relatedGuides = guides
+    .filter((g) => g.services.includes(service.slug))
+    .sort((a, b) => a.services.indexOf(service.slug) - b.services.indexOf(service.slug))
+    .slice(0, 6);
+  const faqs = [...(serviceQuestions[slug] ?? []), ...detail.faqs];
   const relatedIndustries = industryDetails.filter((i) => i.services.includes(slug));
 
   return (
     <>
       <JsonLd
         data={[
-          ...serviceLd(service, serviceTitle(service), detail.faqs),
+          ...serviceLd(service, serviceTitle(service), faqs),
           breadcrumbLd([
             { name: "Home", path: "/" },
             { name: "Services", path: "/services" },
@@ -169,7 +175,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </ul>
           ) : (
             <p className="rounded-xl border border-border bg-surface/80 px-5 py-4 leading-relaxed text-muted backdrop-blur-sm">
-              A fixed price per project, agreed after a free call and a written scope. No hourly billing. Typical timeline: {detail.setup}.
+              A fixed price per project, agreed after a free call and a written scope. Typical timeline: {detail.setup}.
             </p>
           )}
           <p className="mt-4 text-sm text-muted">
@@ -199,7 +205,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="mx-auto max-w-6xl px-6 pb-24 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <SectionHeading eyebrow="Questions" title="Common questions." />
-          <Accordion items={detail.faqs} />
+          <Accordion items={faqs} />
         </div>
         {relatedIndustries.length > 0 && (
           <div>

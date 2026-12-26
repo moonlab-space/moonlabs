@@ -1,6 +1,8 @@
 // SEO guides shown at /guides. Plain data; rendered by app/(site)/guides.
 import { moreGuides1 } from "./guides-more-1";
 import { moreGuides2 } from "./guides-more-2";
+import { agencyGuide } from "./guides-agency";
+import { guideUpdates } from "./search-questions";
 export type GuideSection = { heading: string; paragraphs: string[]; bullets?: string[] };
 export type Guide = {
   slug: string;
@@ -11,7 +13,8 @@ export type Guide = {
   keywords: string[];       // 4-6 target phrases
   intro: string[];          // 1-3 paragraphs
   sections: GuideSection[]; // 5-9 sections, H2 headings
-  faqs: { q: string; a: string }[];
+  updated?: string;         // set when the content really changed after publishing
+  faqs: { q: string; a: string; link?: { href: string; label: string } }[];
   services: string[];       // 2-3 service slugs from lib/site.ts
   category?: GuideCategory; // groups the /guides index; defaults to "Automation & AI"
 };
@@ -1264,7 +1267,14 @@ export const guides: Guide[] = [
   ...baseGuides.map((g) => ({ ...g, category: g.category ?? baseCategory[g.slug] ?? "Automation & AI" })),
   ...moreGuides1,
   ...moreGuides2,
-].sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : 0));
+  agencyGuide,
+]
+  .map((g) => {
+    const u = guideUpdates[g.slug];
+    if (!u) return g;
+    return { ...g, title: u.title ?? g.title, description: u.description ?? g.description, updated: u.updated, faqs: [...(u.faqs ?? []), ...g.faqs] };
+  })
+  .sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : 0));
 
 /** Guides to suggest under a guide: same category first, then ones sharing a service. */
 export function relatedGuides(g: Guide, n = 3): Guide[] {

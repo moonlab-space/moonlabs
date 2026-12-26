@@ -29,6 +29,7 @@ const pictures = {
   "guide-business-automation-cost": [1376, 768, "A paper receipt unrolling under five rising stacks of coins"],
   "guide-zapier-vs-make-vs-n8n": [1376, 768, "Four differently shaped paper keys on hooks above four padlocks, one key amber"],
   "guide-ai-automation-for-small-business": [1376, 768, "Paper arms sorting a messy pile of notes into three trays, one amber"],
+  "guide-what-does-an-ai-automation-agency-do": [1376, 768, "An open paper toolbox with tools laid out around one unusual machine part"],
   "guide-n8n-automation-agency": [1376, 768, "A paper pegboard of discs joined by threads that branch and meet, one disc glowing"],
   "guide-invoice-automation-small-business": [1376, 768, "Blank paper sheets on a conveyor under a magnifier, one set aside with an amber clip"],
   "guide-choose-software-company-bangladesh": [1376, 768, "A paper street of an office block, a lit studio with a rickshaw outside, and a kiosk"],

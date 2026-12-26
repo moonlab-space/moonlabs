@@ -1,10 +1,16 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 
-/** FAQ list; one item open at a time, smooth height animation. */
-export function Accordion({ items }: { items: { q: string; a: string }[] }) {
+export type AccordionItem = { q: string; a: string; link?: { href: string; label: string } };
+
+/**
+ * FAQ list; one item open at a time, smooth height animation.
+ * Every answer is always in the HTML (closed ones are collapsed with CSS), so search engines
+ * can read the answers and they match the FAQ structured data.
+ */
+export function Accordion({ items }: { items: AccordionItem[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const base = useId();
 
@@ -33,21 +39,28 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
                 </span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="px-6 pb-6 text-muted leading-relaxed">{item.a}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <div
+              id={panelId}
+              role="region"
+              inert={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="px-6 pb-6 text-muted leading-relaxed">
+                  {item.a}
+                  {item.link && (
+                    <>
+                      {" "}
+                      <Link href={item.link.href} className="text-accent underline underline-offset-4 hover:no-underline">
+                        {item.link.label}
+                      </Link>
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
           </div>
         );
       })}

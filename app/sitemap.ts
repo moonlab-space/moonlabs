@@ -7,7 +7,6 @@ import { guides } from "@/lib/content/guides";
 type Entry = { path: string; priority: number; freq: "weekly" | "monthly" | "yearly"; modified?: string };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const entries: Entry[] = [
     { path: "", priority: 1, freq: "weekly" },
     { path: "/services", priority: 0.9, freq: "monthly" },
@@ -29,11 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...services.map((s) => ({ path: `/services/${s.slug}`, priority: s.category === "automation" ? 0.8 : 0.7, freq: "monthly" as const })),
     ...industryDetails.map((i) => ({ path: `/industries/${i.slug}`, priority: 0.6, freq: "monthly" as const })),
     ...caseStudies.map((c) => ({ path: `/work/${c.slug}`, priority: 0.6, freq: "yearly" as const })),
-    ...guides.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.7, freq: "monthly" as const, modified: g.published })),
+    ...guides.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.7, freq: "monthly" as const, modified: g.updated ?? g.published })),
   ];
   return entries.map((e) => ({
     url: `${site.url}${e.path}`,
-    lastModified: e.modified ? new Date(e.modified) : now,
+    // Only real dates: a date that changes on every request teaches Google to ignore it.
+    ...(e.modified ? { lastModified: new Date(e.modified) } : {}),
     changeFrequency: e.freq,
     priority: e.priority,
   }));

@@ -7,6 +7,8 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { Accordion } from "@/components/ui/Accordion";
 import { IconTile } from "@/components/ui/IconTile";
 import { guides, relatedGuides } from "@/lib/content/guides";
+import { createLinker, type TextPart } from "@/lib/content/internal-links";
+import { serviceSeo } from "@/lib/content/seo-targets";
 import { services, site } from "@/lib/site";
 import { JsonLd, breadcrumbLd, faqLd, pageMeta, shareImage } from "@/lib/seo";
 
@@ -24,22 +26,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     absoluteTitle: true,
     keywords: g.keywords,
   });
-  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: g.published, authors: [site.founder] } };
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: g.published, modifiedTime: g.updated ?? g.published, authors: [site.founder] } };
 }
 
 const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-// Turn internal paths written in the text ("/pricing", "/services/seo") into real links.
-const PATH_RE = /(\/(?:pricing|contact|services\/[a-z0-9-]+|guides\/[a-z0-9-]+))/g;
-function Rich({ text }: { text: string }) {
+function Rich({ parts }: { parts: TextPart[] }) {
   return (
     <>
-      {text.split(PATH_RE).map((part, i) =>
-        i % 2 === 1 ? (
-          <Link key={i} href={part} className="text-accent underline underline-offset-4 hover:no-underline">
-            moonlab.space{part}
-          </Link>
-        ) : (
+      {parts.map((part, i) =>
+        typeof part === "string" ? (
           part
+        ) : (
+          <Link key={i} href={part.href} className="text-accent underline underline-offset-4 hover:no-underline">
+            {part.text}
+          </Link>
         ),
       )}
     </>
@@ -54,6 +54,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   if (!g) notFound();
   const related = g.services.map((s) => services.find((x) => x.slug === s)).filter((s): s is (typeof services)[number] => Boolean(s));
   const others = relatedGuides(g, 3);
+  // Worked out once, in reading order, so each page is linked from its first mention only.
+  const link = createLinker(`/guides/${g.slug}`, [...g.intro, ...g.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])])].join("\n"));
+  const intro = g.intro.map(link);
+  const sections = g.sections.map((s) => ({ heading: s.heading, paragraphs: s.paragraphs.map(link), bullets: s.bullets?.map(link) }));
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -62,7 +66,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     description: g.description,
     image: new URL(shareImage(pictureFor(`guide-${g.slug}`))[0].url, site.url).toString(),
     datePublished: g.published,
-    dateModified: g.published,
+    dateModified: g.updated ?? g.published,
     author: { "@type": "Person", name: site.founder },
     publisher: { "@id": `${site.url}/#organization` },
     mainEntityOfPage: `${site.url}/guides/${g.slug}`,
@@ -99,25 +103,31 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </nav>
 
         <article className="max-w-[46rem] text-[17px] leading-[1.75]">
-          <p className="mb-8 text-sm text-muted">By {site.founder}, {site.name}</p>
-          {g.intro.map((p) => (
-            <p key={p} className="mb-5">
-              <Rich text={p} />
+          <p className="mb-8 text-sm text-muted">By{" "}
+            <Link href="/about" className="text-foreground underline underline-offset-4 hover:no-underline">
+              {site.founder}
+            </Link>
+            , founder of {site.name}
+            {g.updated ? ` · Updated ${fmt(g.updated)}` : ""}
+          </p>
+          {intro.map((p, i) => (
+            <p key={i} className="mb-5">
+              <Rich parts={p} />
             </p>
           ))}
-          {g.sections.map((s) => (
+          {sections.map((s) => (
             <section key={s.heading} id={anchor(s.heading)} className="scroll-mt-28">
               <h2 className="mt-12 mb-4 text-2xl font-semibold tracking-tight">{s.heading}</h2>
-              {s.paragraphs.map((p) => (
-                <p key={p} className="mb-5 text-foreground/90">
-                  <Rich text={p} />
+              {s.paragraphs.map((p, i) => (
+                <p key={i} className="mb-5 text-foreground/90">
+                  <Rich parts={p} />
                 </p>
               ))}
               {s.bullets && (
                 <ul className="mb-6 space-y-2 pl-5">
-                  {s.bullets.map((b) => (
-                    <li key={b} className="list-disc marker:text-accent">
-                      <Rich text={b} />
+                  {s.bullets.map((b, i) => (
+                    <li key={i} className="list-disc marker:text-accent">
+                      <Rich parts={b} />
                     </li>
                   ))}
                 </ul>
@@ -140,7 +150,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                   >
                     <IconTile slug={s.slug} size={40} />
                     <span className="min-w-0">
-                      <span className="block font-medium">{s.name}</span>
+                      <span className="block font-medium">{serviceSeo[s.slug]?.heading ?? s.name}</span>
                       <span className="block text-sm text-muted">{s.short}</span>
                     </span>
                   </Link>

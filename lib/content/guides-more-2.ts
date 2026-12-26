@@ -2949,7 +2949,7 @@ export const moreGuides2: Guide[] = [
   // ---------------------------------------------------------------------------
   {
     slug: "small-business-dashboard",
-    title: "Small Business Dashboard in Looker Studio: A Guide",
+    title: "How to Build a Small Business Dashboard in Looker Studio",
     description:
       "How to build a small business dashboard in Looker Studio: which numbers to track, connecting your data, layout tips and keeping it accurate and easy to read.",
     published: "2026-11-18",
@@ -2962,7 +2962,7 @@ export const moreGuides2: Guide[] = [
       "business dashboard examples",
     ],
     intro: [
-      "A small business dashboard is one page that shows the handful of numbers you check to run the business: sales, enquiries, cash owed, website traffic and reviews. Looker Studio, Google's free reporting tool, can build one from your spreadsheets, analytics and ad accounts.",
+      "A small business dashboard is one page that shows the handful of numbers you check to run the business: sales, enquiries, cash owed, website traffic and reviews. Looker Studio (renamed Data Studio in April 2026), Google's free reporting tool, can build one from your spreadsheets, analytics and ad accounts.",
       "This guide covers which numbers to track, how to connect data, how to lay out the page and how to avoid the mistakes that make dashboards ignored. It is for owners and managers in the US, UK and Europe. Features and connectors change, so check Google's current Looker Studio documentation. If you prefer a message to a page, see /guides/automated-business-reports.",
     ],
     sections: [
@@ -3072,7 +3072,7 @@ export const moreGuides2: Guide[] = [
     faqs: [
       {
         q: "Is Looker Studio free?",
-        a: "Looker Studio itself is free from Google, with a paid Pro tier for teams. Some third party connectors cost extra. Check current pricing.",
+        a: "Looker Studio, now called Data Studio again, is free from Google, with a paid Pro tier for teams. Some third party connectors cost extra. Check current pricing.",
       },
       {
         q: "What should be on a small business dashboard?",
@@ -3097,142 +3097,199 @@ export const moreGuides2: Guide[] = [
   // ---------------------------------------------------------------------------
   {
     slug: "power-bi-vs-looker-studio",
-    title: "Power BI vs Looker Studio for Small Businesses",
-    description:
-      "Power BI vs Looker Studio compared for small businesses: data sources, ease of use, licensing in general terms and which fits a Google or Microsoft 365 team.",
+    title: "Looker Studio vs Power BI: Cost, Charts and Which to Pick",
+    description: "Looker Studio (now Data Studio) vs Power BI for small businesses: current prices, chart and data differences, how Looker differs, and which one to choose.",
     published: "2026-11-18",
-    readMinutes: 5,
+    updated: "2026-12-26",
+    readMinutes: 7,
     keywords: [
-      "power bi vs looker studio",
       "looker studio vs power bi",
-      "power bi for small business",
-      "best bi tool for small business",
-      "free dashboard tools",
+      "power bi vs looker studio",
+      "data studio vs power bi",
+      "looker vs power bi",
+      "looker vs looker studio",
+      "best bi tool for small business"
     ],
     intro: [
-      "Choose Looker Studio if you work mostly in Google tools and want free, quick dashboards. Choose Power BI if you use Microsoft 365, need heavier data modelling or want to analyze larger data. Both can do the job for most small businesses, so the choice often comes down to the tools you already use.",
-      "This comparison covers what each does well, data connections, learning curve and licensing in general terms. Licensing and prices change, so check Google's and Microsoft's own pages. We do not quote prices here. Also see /guides/small-business-dashboard for how to build a first dashboard.",
+      "Choose Looker Studio if you work mostly in Google tools and want free, quick dashboards. Choose Power BI if you use Microsoft 365, need to join many tables or want finer control over calculations. For most small businesses either one can do the job, so the tools you already use usually decide it.",
+      "One thing to know first: in April 2026 Google renamed Looker Studio back to Data Studio. It is the same product, and Google says existing reports move over with no action needed. This guide uses both names, because many people still search for the old one. Prices below are US list prices we checked in December 2026."
     ],
     sections: [
       {
-        heading: "What each tool is",
+        heading: "Looker Studio vs Power BI at a glance",
         paragraphs: [
-          "Looker Studio is Google's web based reporting tool, previously called Data Studio. You build reports in a browser and share them by link. It is closely tied to Google products.",
-          "Power BI is Microsoft's business intelligence platform. It has a free desktop app for building reports, a cloud service for sharing and a strong data modelling engine. It fits naturally with Excel, Microsoft 365 and Azure.",
+          "The short version, side by side."
         ],
+        table: {
+          head: [
+            "",
+            "Looker Studio (Data Studio)",
+            "Power BI"
+          ],
+          rows: [
+            [
+              "Best for",
+              "Marketing and web reports, simple KPI pages",
+              "Finance, sales and stock reports built from many tables"
+            ],
+            [
+              "Price to build",
+              "Free",
+              "Free with Power BI Desktop"
+            ],
+            [
+              "Price to share",
+              "Free for creators and viewers",
+              "Pro at $14 per user a month, paid yearly"
+            ],
+            [
+              "Paid tier",
+              "Data Studio Pro, listed at $9 per user per project a month",
+              "Premium Per User at $24 per user a month, paid yearly"
+            ],
+            [
+              "Where you build",
+              "In any browser",
+              "Mostly in the Windows desktop app"
+            ],
+            [
+              "Calculations",
+              "Simple calculated fields",
+              "DAX, a full formula language"
+            ],
+            [
+              "Fits naturally with",
+              "Google Analytics, Ads, Search Console, Sheets",
+              "Excel, Microsoft 365, SQL Server, SharePoint"
+            ],
+            [
+              "Learning curve",
+              "Gentle",
+              "Steeper"
+            ]
+          ]
+        }
       },
       {
-        heading: "Ease of use",
+        heading: "Data visualization: what each one can show",
         paragraphs: [
-          "Looker Studio is simple to start with. Connect a source, drag in charts and share. It suits people who are comfortable with Google Sheets.",
-          "Power BI has a steeper learning curve. You clean and model data first, and use a formula language called DAX for calculations. The extra power is useful, but it takes time to learn.",
-        ],
-      },
-      {
-        heading: "Data sources",
-        paragraphs: [
-          "Looker Studio connects natively to Google Analytics, Search Console, Google Ads, Sheets and BigQuery, plus a wide range of partner connectors, some paid. Power BI connects to a very wide range of sources, including Excel, SQL databases, SharePoint and many online services.",
-          "For other tools, a common approach in both is to load data into a spreadsheet or database first. See /services/database-management.",
-        ],
-      },
-      {
-        heading: "Data modelling and size",
-        paragraphs: [
-          "Power BI can combine many tables, define relationships and handle larger data sets. Looker Studio is lighter and works best with data that is already tidy, or blended in a limited way.",
-          "If your reports need complex calculations across tables, Power BI is the stronger choice. If you mainly show traffic, ads and a few sheets, Looker Studio is enough.",
-        ],
-      },
-      {
-        heading: "Licensing, in general terms",
-        paragraphs: [
-          "Looker Studio is free to use, with a paid Pro tier that adds team management features. Some third party data connectors have their own fees.",
-          "Power BI Desktop is free to build reports. Sharing and collaborating in the cloud typically requires paid per user licenses or capacity options, and the details have changed over time and depend on your Microsoft plan. Check Microsoft's current licensing page, or ask your Microsoft partner, before you plan around it.",
-        ],
-      },
-      {
-        heading: "Sharing, security and privacy",
-        paragraphs: [
-          "Both have access controls. Power BI offers row level security and governance suited to larger organizations. Looker Studio sharing follows Google account permissions.",
-          "If your data includes personal data about people in the UK or EU, GDPR applies whichever tool you use. Check where data is stored and who can see it.",
-        ],
-      },
-      {
-        heading: "A simple way to choose",
-        paragraphs: [
-          "Look at your existing tools first. The best dashboard tool is the one your team will actually open.",
-        ],
-        bullets: [
-          "Mostly Google Workspace, Analytics and Ads: Looker Studio.",
-          "Mostly Microsoft 365, Excel and SQL Server: Power BI.",
-          "Tight budget and simple needs: Looker Studio.",
-          "Complex data models, large data sets or governance needs: Power BI.",
-          "No dedicated analyst: start with the simpler tool.",
-        ],
-      },
-      {
-        "heading": "A worked example and common mistakes",
-        "paragraphs": [
-          "Here is a made-up example. A design studio with eight people uses Google Workspace, Google Analytics, Google Ads and a Google Sheet where the owner logs projects and invoices. They want one page showing website visits, enquiries, ad spend and monthly invoiced revenue. Looker Studio fits this well. Every source is a native connector or a sheet, the tool is free to start, and a team member who knows Sheets can build it in an afternoon.",
-          "Now say a different firm, a regional distributor with twenty five staff, runs on Microsoft 365, keeps sales data in a SQL database and wants reports that join orders, stock and customers, with managers seeing only their own region. Power BI suits that better. It can model related tables, supports row level security and lives next to Excel and SharePoint. The firm should budget time to learn it and check Microsoft's licensing for the number of viewers.",
-          "If you are somewhere in between, run a small trial. Pick one real report, build it in the tool you are leaning towards, and give it to the people who will use it for two weeks. If they open it without being asked, you have your answer.",
-          "Watch for these mistakes when choosing and building."
-        ],
-        "bullets": [
-          "Choosing on a feature list instead of the tools your team already uses.",
-          "Paying for a bigger tool before you have a simple dashboard that gets used.",
-          "Not checking licensing for viewers as well as builders.",
-          "Building reports on messy source data, so every number is argued about.",
-          "No owner for the dashboard, so it goes stale when the builder leaves.",
-          "Putting personal data in a report shared too widely.",
-          "Forgetting that connectors for non-Google or non-Microsoft tools may cost extra."
+          "Looker Studio covers the charts most small businesses need: scorecards, time series, bars, pies, tables, maps and pivot tables. Date pickers and filters are easy to add, and the layout is free-form, so a report can look like a designed page. Community charts fill some gaps.",
+          "Power BI goes further. Clicking one chart filters the others by default, people can drill from a total down to the rows behind it, and a large library of extra visuals is available. The bigger difference is behind the charts: because Power BI joins tables properly, one chart can compare orders, stock and customers without preparing a combined sheet first.",
+          "If your report is mostly trends and totals, you will not notice a gap. If people keep asking why a number changed, Power BI answers that better."
         ]
       },
       {
-        "heading": "How to decide and what to do this week",
-        "paragraphs": [
-          "To make the final call, score each tool against your own situation. The one that wins most of these is usually the right choice. If it is close, start with the free option and a single report, and move later if you outgrow it."
+        heading: "What they really cost",
+        paragraphs: [
+          "Looker Studio is free to build and to view. The Pro tier adds team content management, administration and support. The cost that surprises people is connectors: Google's own are free, but connectors made by other companies, for example for ad platforms or a CRM, often charge a monthly fee.",
+          "Power BI Desktop is free, but sharing is not. With a free account you can build reports for yourself. To share them, both you and the people who view them normally need Pro or Premium Per User. Pro is included in Microsoft 365 E5, so check your plan before you buy.",
+          "A quick example: one person builds a report and nine others read it. In Looker Studio that is $0. In Power BI it is ten Pro licenses, so 10 x $14 = $140 a month. Prices change and differ by country, so confirm them on Google's and Microsoft's own pages."
+        ]
+      },
+      {
+        heading: "Looker vs Looker Studio vs Power BI",
+        paragraphs: [
+          "Looker and Looker Studio are two different products, and the similar names confused many buyers. Google now separates them again: Data Studio is for personal and team reports, and Looker is its enterprise business intelligence platform.",
+          "Looker is built around a central model of your data that a technical team writes and maintains, so every report uses the same definitions. It is sold by quote. That suits a company with a data warehouse and data staff. Most small businesses comparing Looker with Power BI really want Looker Studio, or Power BI itself.",
+          "Time to value differs too. A simple Looker Studio report on Google data can be ready the same day. A Power BI report takes longer because you model the data first. Looker usually takes the longest, because the model has to exist before anyone gets a chart."
+        ]
+      },
+      {
+        heading: "Which is better for marketing reporting?",
+        paragraphs: [
+          "For most small businesses, Looker Studio. Google Analytics, Search Console, Google Ads and Sheets connect directly, and you can send a client or a manager a link without buying licenses.",
+          "Power BI makes sense for marketing once you want to connect spend to real sales, for example joining ad costs with orders and margins from a database. Our dashboard guide shows a first report step by step: /guides/small-business-dashboard"
+        ]
+      },
+      {
+        heading: "Data sources and size",
+        paragraphs: [
+          "Looker Studio works best when the data is already tidy. It can blend a few sources in one chart, but heavy blending gets slow and hard to check. Power BI connects to a very wide range of sources, cleans data with Power Query and handles many related tables.",
+          "With either tool, reports get faster and easier to trust when the data goes into one clean sheet or database first. See /services/database-management."
+        ]
+      },
+      {
+        heading: "Security and privacy",
+        paragraphs: [
+          "Both let you control who opens a report. Power BI offers row level security, so each manager can see only their own region. Looker Studio can filter by the viewer's email, which works for simple cases.",
+          "If your data includes personal data about people in the UK or EU, GDPR applies whichever tool you use. Check where data is stored, share with named people and avoid public links."
+        ]
+      },
+      {
+        heading: "How to choose in five minutes",
+        paragraphs: [
+          "Pick the line that sounds most like you."
         ],
-        "bullets": [
-          "Which suite do most staff already sign in to every day?",
-          "Where does most of your data live, and does a native connector exist?",
-          "Do you need relationships across many tables or large data volumes?",
-          "Who will build and maintain the reports, and what are their skills?",
-          "How many people need to view reports, and what would licensing cost for them?",
-          "Do you need to restrict what different people can see?"
+        bullets: [
+          "You use Google Workspace, Analytics and Ads: Looker Studio.",
+          "You use Microsoft 365, Excel and SQL Server: Power BI.",
+          "Many people need to view reports and the budget is small: Looker Studio.",
+          "You need to join orders, stock, customers and finance: Power BI.",
+          "Different people must see different rows: Power BI.",
+          "Nobody on the team is a data person: Looker Studio first, and move later if you outgrow it."
+        ]
+      },
+      {
+        heading: "Mistakes to avoid",
+        paragraphs: [
+          "Most dashboard projects fail for reasons that have little to do with the tool."
+        ],
+        bullets: [
+          "Choosing on a feature list instead of the tools your team already opens.",
+          "Counting licenses for the builders and forgetting the viewers.",
+          "Building on messy data, so every number is argued about.",
+          "Forgetting that connectors from other companies may cost extra.",
+          "Having no owner, so the dashboard goes stale when the builder leaves."
         ]
       },
       {
         heading: "How Moonlab can help",
         paragraphs: [
-          "We build dashboards in either tool and the data feeds behind them. See /services/data-and-analytics and /services/cloud-and-devops.",
-          "A free 30-minute automation audit at /contact can help you choose.",
-        ],
-      },
+          "We build dashboards in either tool, along with the data feeds behind them. See /services/data-and-analytics for what is included.",
+          "Not sure which one fits? Bring one report you wish you had to a free 30-minute audit at /contact and we will tell you which tool we would use and why."
+        ]
+      }
     ],
     faqs: [
       {
+        q: "Is Looker Studio the same as Data Studio?",
+        a: "Yes. Google renamed Data Studio to Looker Studio in 2022 and changed the name back to Data Studio in April 2026. Google says existing reports and data sources move over with no action needed."
+      },
+      {
         q: "Is Power BI better than Looker Studio?",
-        a: "Not in general. Power BI is stronger for complex data, Looker Studio is simpler and free for most use.",
+        a: "Not in general. Power BI is stronger for joining many tables and complex calculations. Looker Studio is simpler, free to share and better connected to Google tools."
       },
       {
         q: "Is Looker Studio really free?",
-        a: "The core tool is free. A Pro tier and some connectors cost extra. Check Google's page.",
+        a: "Yes, Google lists it at no charge for creators and viewers. The Pro tier and some connectors from other companies cost extra."
       },
       {
         q: "Do I need Power BI Pro to share reports?",
-        a: "Sharing in the cloud generally needs paid licensing, and the rules change. Check Microsoft's current licensing.",
+        a: "Normally yes. A free account is for your own use. Sharing needs Pro or Premium Per User, and viewers usually need a paid license too, unless your company has larger Premium or Fabric capacity."
+      },
+      {
+        q: "What is the difference between Looker and Looker Studio?",
+        a: "Looker is Google's enterprise platform with a central data model, sold by quote. Looker Studio, now Data Studio, is the free report builder. They are separate products."
+      },
+      {
+        q: "Is Looker a good BI tool for a small business?",
+        a: "Usually not as a first tool. It needs a data warehouse and someone technical to maintain the model. Start with Looker Studio or Power BI."
+      },
+      {
+        q: "What is the Microsoft alternative to Looker Studio?",
+        a: "Power BI. For something very small, an Excel file with charts may be enough."
       },
       {
         q: "Can I use both?",
-        a: "Yes, for example Looker Studio for marketing data and Power BI for finance. Keep definitions consistent.",
-      },
-      {
-        q: "Which is easier for a beginner?",
-        a: "Looker Studio is usually quicker to start with.",
-      },
+        a: "Yes, for example Looker Studio for marketing and Power BI for finance. Write down how each number is defined so both reports agree."
+      }
     ],
-    services: ["data-and-analytics", "database-management", "cloud-and-devops"],
-    category: "Apps, data & cloud",
+    services: [
+      "data-and-analytics",
+      "database-management",
+      "cloud-and-devops"
+    ],
+    category: "Apps, data & cloud"
   },
   // ---------------------------------------------------------------------------
   {

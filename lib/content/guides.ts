@@ -3,7 +3,12 @@ import { moreGuides1 } from "./guides-more-1";
 import { moreGuides2 } from "./guides-more-2";
 import { agencyGuide } from "./guides-agency";
 import { guideUpdates } from "./search-questions";
-export type GuideSection = { heading: string; paragraphs: string[]; bullets?: string[] };
+export type GuideSection = {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+  table?: { head: string[]; rows: string[][] }; // first cell of each row is its label
+};
 export type Guide = {
   slug: string;
   title: string;            // <= 65 chars, includes the main keyword

@@ -57,7 +57,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   // Worked out once, in reading order, so each page is linked from its first mention only.
   const link = createLinker(`/guides/${g.slug}`, [...g.intro, ...g.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])])].join("\n"));
   const intro = g.intro.map(link);
-  const sections = g.sections.map((s) => ({ heading: s.heading, paragraphs: s.paragraphs.map(link), bullets: s.bullets?.map(link) }));
+  const sections = g.sections.map((s) => ({ heading: s.heading, paragraphs: s.paragraphs.map(link), bullets: s.bullets?.map(link), table: s.table }));
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -102,7 +102,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </ol>
         </nav>
 
-        <article className="max-w-[46rem] text-[17px] leading-[1.75]">
+        <article className="min-w-0 max-w-[46rem] text-[17px] leading-[1.75]">
           <p className="mb-8 text-sm text-muted">By{" "}
             <Link href="/about" className="text-foreground underline underline-offset-4 hover:no-underline">
               {site.founder}
@@ -123,6 +123,31 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                   <Rich parts={p} />
                 </p>
               ))}
+              {s.table && (
+                <div className="mt-6 mb-6 overflow-x-auto" role="region" aria-label={s.heading} tabIndex={0}>
+                  <table className="w-full border-collapse text-left text-[13px] leading-snug sm:text-sm">
+                    <thead>
+                      <tr className="border-b border-border">
+                        {s.table.head.map((h, i) => (
+                          <th key={i} scope="col" className="px-3 py-3 font-medium first:pl-0">
+                            {h || <span className="sr-only">Topic</span>}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {s.table.rows.map(([label, ...cells]) => (
+                        <tr key={label} className="border-b border-border align-top">
+                          <th scope="row" className="py-3 pr-3 font-medium">{label}</th>
+                          {cells.map((c, i) => (
+                            <td key={i} className="px-3 py-3 opacity-80">{c}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               {s.bullets && (
                 <ul className="mb-6 space-y-2 pl-5">
                   {s.bullets.map((b, i) => (

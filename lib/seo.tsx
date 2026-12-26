@@ -39,6 +39,7 @@ export const organizationLd = {
   "@type": "ProfessionalService",
   "@id": `${site.url}/#organization`,
   name: site.name,
+  alternateName: ["Moon Lab", "Moonlabs", "moonlab.space"],
   url: site.url,
   logo: abs("/icon.svg"),
   image: abs("/opengraph-image.jpg"),
@@ -76,6 +77,7 @@ export const websiteLd = {
   "@type": "WebSite",
   "@id": `${site.url}/#website`,
   name: site.name,
+  alternateName: ["Moon Lab", "Moonlabs", "moonlab.space"],
   url: site.url,
   publisher: { "@id": `${site.url}/#organization` },
 };

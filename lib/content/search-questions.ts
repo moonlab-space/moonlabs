@@ -255,6 +255,36 @@ export const guideUpdates: Record<string, { updated: string; title?: string; des
     updated: "2026-12-26",
     title: "What Is Invoice Automation? A Small Business Guide",
   },
+  "speed-to-lead": {
+    updated: "2026-12-26",
+    title: "Speed to Lead: How Fast to Respond and How to Automate It",
+    faqs: [
+      {
+        q: "How can I respond to leads faster?",
+        a: "Send every enquiry to one place, trigger an instant reply that says when a person will answer, alert one named person on their phone, and add a booking link so the lead can move forward without waiting. Then check the longest wait each week.",
+        link: { href: "/services/sales-and-leads", label: "Lead follow-up automation" },
+      },
+      {
+        q: "What is speed to lead software?",
+        a: "It is any tool that notices a new enquiry and starts the reply straight away, by email, text or a call to your team. Many CRMs include this, so check the one you already pay for before you buy another.",
+      },
+    ],
+  },
+  "mobile-app-development-cost": {
+    updated: "2026-12-26",
+    title: "Mobile App Development Pricing: What an App Really Costs",
+    faqs: [
+      {
+        q: "Is cross-platform app development cheaper?",
+        a: "Usually, when you need both iPhone and Android. One Flutter or React Native codebase replaces two separate builds, though testing on both platforms still takes time. If you only need one platform, the saving mostly disappears.",
+        link: { href: "/services/app-development", label: "Mobile app development" },
+      },
+      {
+        q: "How is mobile app development priced?",
+        a: "Either a fixed price for an agreed list of features, or an hourly rate for open-ended work. Fixed price needs a clear scope. Ask any developer to list what is included, what is not, and what you will pay each month after launch.",
+      },
+    ],
+  },
   "ai-chatbot-for-website": {
     updated: "2026-12-26",
     title: "How to Add an AI Chatbot to Your Website: Full Guide",

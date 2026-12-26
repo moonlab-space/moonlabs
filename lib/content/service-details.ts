@@ -342,7 +342,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     tools: ["Looker Studio", "Power BI", "Metabase", "BigQuery", "PostgreSQL", "Python", "Google Sheets", "Slack"],
     setup: "1-3 weeks",
     faqs: [
-      { q: "Which dashboard tool should we use?", a: "Usually the one your team already opens. Looker Studio is free and fine for most; Power BI suits Microsoft shops." },
+      { q: "Which dashboard tool should we use?", a: "Usually the one your team already opens. Looker Studio (now called Data Studio) is free and fine for most; Power BI suits Microsoft shops. Our guide compares them: cost, charts and data." },
       { q: "Can you collect data from websites?", a: "Yes, where the site's terms allow it. Typical examples are prices, listings and public directories." },
     ],
   },

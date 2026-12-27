@@ -231,7 +231,7 @@ export const guideUpdates: Record<string, { updated: string; title?: string; des
   },
   "small-business-website-cost": {
     updated: "2026-12-26",
-    title: "How Much Does a Small Business Website Cost in 2026?",
+    title: "How Much Does a Small Business Website Cost in 2027?",
     faqs: [
       {
         q: "How much does a small business website cost per month?",

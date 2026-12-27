@@ -2,6 +2,7 @@
 import { moreGuides1 } from "./guides-more-1";
 import { moreGuides2 } from "./guides-more-2";
 import { agencyGuide } from "./guides-agency";
+import { guides2027 } from "./guides-2027";
 import { guideUpdates } from "./search-questions";
 export type GuideSection = {
   heading: string;
@@ -37,7 +38,8 @@ const baseGuides: Guide[] = [
   // ---------------------------------------------------------------------------
   {
     slug: "ai-automation-for-small-business",
-    title: "AI Automation for Small Business: Where to Start in 2026",
+    title: "AI Automation for Small Business: Where to Start in 2027",
+    updated: "2026-12-27",
     description:
       "What AI automation can do for a small business in practice, the jobs it handles well, what to keep a person on, how to pick a first task and judge payback.",
     published: "2026-11-13",
@@ -100,6 +102,18 @@ const baseGuides: Guide[] = [
           "Frequent. It happens many times a week, not a few times a year. More runs means more time saved.",
           "Repetitive. It looks roughly the same each time. The same form, the same kind of email, the same report.",
           "Clear rules. You can explain to a new hire exactly what to do, including what to do when something looks odd.",
+        ],
+      },
+      {
+        heading: "A simple AI automation plan for 2027",
+        paragraphs: [
+          "You do not need a yearly strategy document. Four small steps, one per quarter, are enough for most small teams, and each one only starts if the last one earned its place.",
+        ],
+        bullets: [
+          "January to March: list the jobs your team repeats every week, pick one, and measure how many hours it takes today. Then automate only that one.",
+          "April to June: compare the hours with your first measurement. Fix the odd cases that went wrong. If it saved nothing, switch it off and pick a different job.",
+          "July to September: add a second task that uses the same tools, so you are not paying for new ones.",
+          "October to December: review what you pay each month for tools and AI usage, cancel what nobody uses, and check who has access to your accounts.",
         ],
       },
       {
@@ -1273,6 +1287,7 @@ export const guides: Guide[] = [
   ...moreGuides1,
   ...moreGuides2,
   agencyGuide,
+  ...guides2027,
 ]
   .map((g) => {
     const u = guideUpdates[g.slug];

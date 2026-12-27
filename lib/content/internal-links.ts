@@ -36,6 +36,8 @@ const PHRASES: [string, string][] = [
   ["custom software", "/services/custom-build"],
   ["web development", "/services/web-development"],
   ["website redesign", "/guides/website-redesign-checklist"],
+  ["web design trends", "/guides/web-design-trends-2027"],
+  ["modern website", "/guides/web-design-trends-2027"],
   ["website audit", "/website-checker"],
   ["page speed", "/website-checker"],
   ["Core Web Vitals", "/guides/website-speed-core-web-vitals"],
@@ -68,7 +70,7 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const phrases = [...PHRASES].sort((a, b) => b[0].length - a[0].length);
 const pathFor = new Map(phrases.map(([p, to]) => [p.toLowerCase(), to]));
 const PHRASE_RE = new RegExp(`\\b(${phrases.map(([p]) => escape(p)).join("|")})\\b`, "gi");
-const PATH_RE = /(\s+at\s+)?(\/(?:pricing|contact|about|services\/[a-z0-9-]+|guides\/[a-z0-9-]+))/g;
+const PATH_RE = /(\s+at\s+)?(\/(?:pricing|contact|about|website-checker|services\/[a-z0-9-]+|guides\/[a-z0-9-]+))/g;
 
 /** Link text for guides whose title is a question and reads badly inside a sentence. */
 const LABELS: Record<string, string> = {
@@ -81,6 +83,9 @@ const LABELS: Record<string, string> = {
   "small-business-dashboard": "small business dashboard guide",
   "mobile-app-development-cost": "mobile app development cost guide",
   "website-redesign-checklist": "website redesign checklist",
+  "website-speed-core-web-vitals": "website speed guide",
+  "website-accessibility-small-business": "website accessibility checklist",
+  "web-design-trends-2027": "web design trends for 2027",
   "ai-chatbot-for-website": "AI chatbot setup guide",
   "missed-call-text-back-and-online-booking": "missed call text back guide",
 };
@@ -90,6 +95,7 @@ export function linkLabel(path: string): string {
   if (path === "/contact") return "our contact page";
   if (path === "/pricing") return "our pricing page";
   if (path === "/about") return "our about page";
+  if (path === "/website-checker") return "our free website checker";
   const slug = path.split("/")[2];
   if (path.startsWith("/services/")) return serviceSeo[slug]?.heading ?? slug.replace(/-/g, " ");
   if (LABELS[slug]) return LABELS[slug];
@@ -124,7 +130,7 @@ export function createLinker(selfPath: string, allText: string) {
     let last = 0;
     for (const m of text.matchAll(PATH_RE)) {
       const [whole, at, href] = m;
-      const page = ["/contact", "/pricing", "/about"].includes(href);
+      const page = ["/contact", "/pricing", "/about", "/website-checker"].includes(href);
       // "the free audit at /contact" -> "... on our contact page"; "operations at /services/x" -> "operations (Topic)".
       const before = text.slice(last, m.index);
       const isAt = Boolean(at) && !page && / is$/.test(before); // "Our checklist is at /x" -> "Our checklist: X"

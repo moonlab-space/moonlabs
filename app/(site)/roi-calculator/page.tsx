@@ -14,8 +14,8 @@ export default function RoiCalculatorPage() {
   return (
     <>
       <PageHeader
-        eyebrow="ROI calculator"
-        title="Estimate what manual work costs you." image="page-roi-calculator"
+        eyebrow="Free tool"
+        title="Automation ROI calculator: what does manual work cost you?" image="page-roi-calculator"
         intro="Move the sliders and the numbers update as you go. A free audit replaces these guesses with measured figures."
       />
       <section className="mx-auto max-w-6xl px-6 pb-24">

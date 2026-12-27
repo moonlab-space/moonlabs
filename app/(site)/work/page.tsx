@@ -10,7 +10,7 @@ import { caseStudies } from "@/lib/content/company";
 
 export const metadata: Metadata = pageMeta(
   "/work",
-  "Case studies",
+  "AI automation case studies",
   "Automation systems we have built and run, including lead generation, inbox automation and a multi-profile browser tool.", "page-work",
 );
 
@@ -19,7 +19,7 @@ export default function WorkPage() {
     <>
       <PageHeader
         eyebrow="Case studies"
-        title="Systems we built and still run."
+        title="Automation case studies: systems we built and still run."
         image="page-work"
         intro="We automate our own business first. These are systems we designed and built, and we still use them every day."
       />

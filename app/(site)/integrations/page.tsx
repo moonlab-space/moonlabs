@@ -8,7 +8,7 @@ import { services } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
   "/integrations",
-  "Integrations",
+  "Business software integrations and automation",
   "The CRMs, inboxes, AI models, accounting, e-commerce and cloud tools Moonlab connects, and what we do with each one.", "page-integrations",
 );
 
@@ -19,7 +19,7 @@ export default function IntegrationsPage() {
     <>
       <PageHeader
         eyebrow={`Integrations · ${toolCount} tools`}
-        title="We connect the tools you already pay for." image="page-integrations"
+        title="Business software integrations for tools you already pay for." image="page-integrations"
         intro="If a tool has an API, a webhook, an export or just a web page, we can usually connect it. These are the ones we use most."
       />
 

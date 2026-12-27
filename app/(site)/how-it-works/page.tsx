@@ -9,7 +9,7 @@ import { processStages } from "@/lib/content/company";
 
 export const metadata: Metadata = pageMeta(
   "/how-it-works",
-  "How it works",
+  "How our AI automation process works",
   "How we go from a free 30-minute audit to automations that run on their own. Five stages with a fixed price agreed up front.", "process-path",
 );
 

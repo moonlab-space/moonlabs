@@ -48,7 +48,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           { name: ind.name, path: `/industries/${ind.slug}` },
         ])}
       />
-      <PageHeader eyebrow={industrySeo[ind.slug]?.heading ?? `Solutions · ${ind.name}`} title={ind.headline} intro={ind.intro} image={pictureFor(`industry-${ind.slug}`)} />
+      <PageHeader eyebrow={`Solutions · ${ind.name}`} title={industrySeo[ind.slug]?.heading ?? ind.headline} intro={ind.intro} image={pictureFor(`industry-${ind.slug}`)} />
 
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <SectionHeading eyebrow="What we usually find" title="Where the hours go." />

@@ -11,7 +11,7 @@ export type SeoTarget = {
   keywords: string[];
   title: string;
   description: string;
-  /** Services: the page's main heading. Industries: the small label above the heading. */
+  /** The page's main heading (H1). Industry menus and cards keep using `headline` from industries.ts. */
   heading: string;
 };
 
@@ -157,55 +157,55 @@ export const industrySeo: Record<string, SeoTarget> = {
     title: "Real Estate Automation & Lead Follow-Up | Moonlab",
     description:
       "Real estate automation for agents and agencies: instant replies to portal leads, viewing reminders, listing sync and seller reports that run on their own.",
-    heading: "Real estate automation",
+    heading: "Real estate automation that replies before the next agent does.",
   },
   healthcare: {
     keywords: ["healthcare automation", "clinic management software", "patient appointment reminder system"],
     title: "Clinic & Healthcare Automation: Bookings | Moonlab",
     description:
       "Healthcare automation for clinics and dental offices: online booking, appointment reminders, digital intake and missed-call recovery. Fewer no-shows.",
-    heading: "Clinic and healthcare automation",
+    heading: "Clinic and healthcare automation for fewer no-shows.",
   },
   restaurants: {
     keywords: ["restaurant automation", "restaurant reservation system", "restaurant marketing automation"],
     title: "Restaurant Automation: Reservations & Reviews | Moonlab",
     description:
       "Restaurant automation: reservations by chat or phone, daily specials posted everywhere, review requests and supplier reorders, without extra admin work.",
-    heading: "Restaurant automation",
+    heading: "Restaurant automation for more bookings and less admin.",
   },
   "e-commerce": {
     keywords: ["ecommerce order automation", "abandoned cart automation", "ecommerce automation"],
     title: "Online Store Automation: Orders, Stock, Carts | Moonlab",
     description:
       "Automation for online stores: order and shipping updates, stock synced across channels, abandoned cart reminders and bulk product uploads, done for you.",
-    heading: "Ecommerce order automation",
+    heading: "Ecommerce order automation without the spreadsheets.",
   },
   agencies: {
     keywords: ["marketing agency automation", "automated client reporting", "agency automation"],
     title: "Marketing Agency Automation & Client Reporting | Moonlab",
     description:
       "Marketing agency automation: automated client reporting, onboarding, approvals and outbound for your own agency, so the team spends time on client work.",
-    heading: "Marketing agency automation",
+    heading: "Marketing agency automation for less time on reports.",
   },
   "law-firms": {
     keywords: ["law firm automation", "legal document automation", "legal intake automation"],
     title: "Law Firm Automation: Intake & Legal Documents | Moonlab",
     description:
       "Law firm automation: client intake, conflict check prompts, legal document automation and reminders, with a lawyer approving anything that leaves the firm.",
-    heading: "Law firm automation",
+    heading: "Law firm automation for intake and documents.",
   },
   education: {
     keywords: ["school management software", "education automation", "coaching business automation"],
     title: "School & Coaching Automation: Enrolment, Fees | Moonlab",
     description:
       "Automation for schools, coaching centres and tutors: enrolment, fee reminders, attendance messages and class schedules, built around the tools you use.",
-    heading: "School and coaching automation",
+    heading: "School and coaching automation for enrolment and reminders.",
   },
   logistics: {
     keywords: ["logistics automation", "delivery management software", "shipment tracking automation"],
     title: "Logistics Automation & Delivery Management | Moonlab",
     description:
       "Logistics automation for couriers and delivery businesses: shipment tracking updates, driver handovers, proof of delivery and daily reports, automatically.",
-    heading: "Logistics automation",
+    heading: "Logistics automation that sends shipment updates for you.",
   },
 };

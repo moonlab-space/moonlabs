@@ -5,7 +5,7 @@ import { JsonLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta(
   "/website-checker",
-  "Free website checker",
+  "Free website checker: speed, mobile and SEO",
   "Check your site's speed, mobile experience and SEO with Google's own data, in plain English. Free, no sign-up, results in under a minute.",
 );
 
@@ -26,7 +26,7 @@ export default function WebsiteCheckerPage() {
       />
       <PageHeader
         eyebrow="Free tool"
-        title="How does your website look to Google, and to customers on their phones?"
+        title="Free website checker for speed, mobile and SEO."
         intro="Paste your address. You get speed, mobile and SEO results from Google's own data, and a plain list of what to fix. Free, no sign-up."
       />
       <section className="mx-auto max-w-4xl px-6 pb-20">

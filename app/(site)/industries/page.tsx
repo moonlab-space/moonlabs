@@ -10,7 +10,7 @@ import { services } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
   "/industries",
-  "Solutions by industry",
+  "AI automation by industry",
   "AI automation for real estate, clinics, restaurants, online stores, agencies, law firms, schools and logistics teams, with examples for each industry.", "page-industries",
 );
 
@@ -19,7 +19,7 @@ export default function IndustriesPage() {
     <>
       <PageHeader
         eyebrow="Solutions"
-        title="Automation by industry."
+        title="AI automation by industry."
         image="page-industries"
         intro="Each industry has its own repetitive work. Pick yours to see the problems we usually find and the automations we build for them."
       />

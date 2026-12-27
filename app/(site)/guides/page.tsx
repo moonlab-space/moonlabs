@@ -9,7 +9,7 @@ import { JsonLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta(
   "/guides",
-  "Guides",
+  "AI automation guides for small business",
   "Practical guides for small business owners on AI automation, lead follow-up, invoicing, websites, SEO and choosing the right tools.", "page-guides",
 );
 

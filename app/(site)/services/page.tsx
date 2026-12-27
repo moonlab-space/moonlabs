@@ -64,7 +64,7 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow={`Services · ${total} across ${serviceCategories.length} sectors`}
-        title="Automation, plus the work around it."
+        title="AI automation services, plus the work around them."
         image="page-services"
         intro="Automation is our main work. The same team can also handle the website, app, data and marketing it connects to, so the pieces are built to fit together."
       />

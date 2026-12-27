@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/dashboard", "/login", "/invite/", "/reset/", "/forgot-password", "/signup", "/auth/"],
+      // Login and signup pages carry a noindex tag. Google has to be able to read them to see it, so they are not blocked here.
+      disallow: ["/api/", "/dashboard", "/invite/", "/reset/", "/auth/"],
     },
     sitemap: `${site.url}/sitemap.xml`,
     host: site.url,

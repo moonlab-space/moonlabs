@@ -151,6 +151,7 @@ export default function PricingPage() {
               </ul>
               <Link
                 href={`/signup?next=${encodeURIComponent(`/dashboard/billing?plan=${p.key}`)}`}
+                rel="nofollow"
                 className={`mt-10 rounded-full px-6 py-3 text-center text-sm font-medium transition-opacity hover:opacity-90 ${
                   p.featured ? "bg-accent text-accent-ink" : "border border-border hover:border-muted"
                 }`}

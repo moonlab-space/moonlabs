@@ -4,6 +4,7 @@ import { moreGuides2 } from "./guides-more-2";
 import { agencyGuide } from "./guides-agency";
 import { guides2027 } from "./guides-2027";
 import { guideUpdates } from "./search-questions";
+import { applyPageTwo } from "./page-two";
 export type GuideSection = {
   heading: string;
   paragraphs: string[];
@@ -138,7 +139,7 @@ const baseGuides: Guide[] = [
           "Moonlab is an AI automation agency for small businesses. Every project starts with a free 30-minute audit. We look at how your team spends its week, point out the tasks worth automating, and tell you plainly if something is not worth it.",
           "The price is fixed and agreed before any work starts. A single automation starts from $349 as a one-time project. Monthly plans are $199 per month to monitor and fix what you run, and $399 per month for one new automation every month plus care. Details are at /pricing.",
           "Everything is built in your own accounts, so you keep the automations if we stop working together. Risky steps, such as anything that sends money or makes a promise to a customer, wait for a person on your team to approve them.",
-          "Book the audit at /contact. Related services: sales and lead follow-up at /services/sales-and-leads, customer support at /services/customer-support, and operations at /services/operations.",
+          "Book the audit at /contact. Related services: sales and lead follow-up at /services/sales-and-leads, customer support at /services/customer-support, and operations at /services/business-process-automation.",
         ],
       },
     ],
@@ -164,7 +165,7 @@ const baseGuides: Guide[] = [
         a: "It varies by agency and by task. At Moonlab a single automation starts from $349 one-time, monitoring and fixes cost $199 per month, and $399 per month adds one new automation every month. The price is fixed before work starts.",
       },
     ],
-    services: ["sales-and-leads", "customer-support", "operations"],
+    services: ["sales-and-leads", "customer-support", "business-process-automation"],
   },
   // ---------------------------------------------------------------------------
   {
@@ -272,7 +273,7 @@ const baseGuides: Guide[] = [
       paragraphs: [
         "Moonlab builds automations in n8n, Make, Zapier and custom code. Every project starts with a free 30-minute audit. We look at the task, tell you whether it is worth automating and which tool we would use, and agree a fixed price before any work starts. A single automation starts from $349 as a one-time project, and there are monthly plans at $199 and $399 per month for ongoing work and monitoring.",
         "We do not start from n8n and look for a use for it. Our rule is this: \"We pick the simplest tool that will still be reliable in a year. That means no-code where it fits and custom code where it doesn't.\" If n8n is the right tool, we build it in your accounts with alerts and documentation and hand it over. If something simpler will do, we will say so.",
-        "Book an audit at /contact. Related services: operations automation at /services/operations, custom builds at /services/custom-build, and web apps and SaaS at /services/web-apps-and-saas.",
+        "Book an audit at /contact. Related services: operations automation at /services/business-process-automation, custom builds at /services/custom-build, and web apps and SaaS at /services/web-apps-and-saas.",
       ],
     },
   ],
@@ -298,7 +299,7 @@ const baseGuides: Guide[] = [
       a: "It depends on the number of tools, the state of the data, any AI steps and how many exceptions need a person. At Moonlab a single automation starts from $349 as a one-time project, and you get a fixed price after a free 30-minute audit. n8n's own fees are separate, so check its site.",
     },
   ],
-  services: ["operations", "custom-build", "web-apps-and-saas"],
+  services: ["business-process-automation", "custom-build", "web-apps-and-saas"],
   },
   // ---------------------------------------------------------------------------
   {
@@ -412,7 +413,7 @@ const baseGuides: Guide[] = [
       paragraphs: [
         "We start with a free 30-minute audit. You show us how invoices move through your business today, and we tell you which part is worth automating first, what the checks should be, and where a person needs to stay in the loop. If a step is not worth automating, we will say so.",
         "Before any work starts, we agree a fixed price. A single automation starts from $349 one-time, and there are monthly plans at $199 and $399 a month if you want several workflows built over time with monitoring included. Everything is built in your own accounting and email accounts, so the invoices, the logs and the automation stay with you. Book the audit at /contact.",
-        "Related services: finance and HR automation at /services/finance-and-hr, operations automation at /services/operations, and custom builds at /services/custom-build.",
+        "Related services: finance and HR automation at /services/finance-and-hr, operations automation at /services/business-process-automation, and custom builds at /services/custom-build.",
       ],
     },
   ],
@@ -438,7 +439,7 @@ const baseGuides: Guide[] = [
       a: "It is safe when payments are approved by a person, invoices above a set amount are always reviewed, new suppliers and changed bank details are confirmed directly, duplicates are checked, and every action is logged. The automation prepares the work; a person releases the money.",
     },
   ],
-  services: ["finance-and-hr", "operations", "custom-build"],
+  services: ["finance-and-hr", "business-process-automation", "custom-build"],
   },
   // ---------------------------------------------------------------------------
   {
@@ -555,7 +556,7 @@ const baseGuides: Guide[] = [
         a: "Yes. Many teams in Dhaka work with foreign clients over video calls, shared project boards and written updates. Agree on meeting times that suit both time zones, and keep the scope, price and milestones in writing.",
       },
     ],
-    services: ["web-development", "web-apps-and-saas", "operations"],
+    services: ["web-development", "web-apps-and-saas", "business-process-automation"],
   },
   // ---------------------------------------------------------------------------
   {
@@ -663,7 +664,7 @@ const baseGuides: Guide[] = [
         heading: "Get a fixed price for your own case",
         paragraphs: [
           "The quickest way to get a real number is to describe one task to someone who builds these for a living. Book a free 30-minute audit at /contact. We look at the task, tell you whether it is worth automating, list the running costs you should expect, and give you a fixed price before any work starts. If the sum does not work in your favour, we will say so.",
-          "Related services: operations automation at /services/operations, custom builds at /services/custom-build, and sales and lead follow-up at /services/sales-and-leads.",
+          "Related services: operations automation at /services/business-process-automation, custom builds at /services/custom-build, and sales and lead follow-up at /services/sales-and-leads.",
         ],
       },
     ],
@@ -689,7 +690,7 @@ const baseGuides: Guide[] = [
         a: "Usually, yes. AI steps need more testing, a check for wrong answers and a usage fee from the AI provider. Use AI only where the task needs reading or writing free text. Fixed rules are cheaper and more predictable for everything else.",
       },
     ],
-    services: ["operations", "custom-build", "sales-and-leads"],
+    services: ["business-process-automation", "custom-build", "sales-and-leads"],
   },
   // ---------------------------------------------------------------------------
   {
@@ -783,7 +784,7 @@ const baseGuides: Guide[] = [
         heading: "Get help choosing",
         paragraphs: [
           "If you are not sure which route fits your process, book a free 30-minute audit at /contact. We look at the workflow you have in mind, tell you which option we would use and why, and say so if a simple no-code setup you can build yourself is enough.",
-          "Related services: operations automation at /services/operations, custom builds at /services/custom-build, and web apps and SaaS at /services/web-apps-and-saas.",
+          "Related services: operations automation at /services/business-process-automation, custom builds at /services/custom-build, and web apps and SaaS at /services/web-apps-and-saas.",
         ],
       },
     ],
@@ -809,7 +810,7 @@ const baseGuides: Guide[] = [
         a: "Not for simple workflows. Many owners and operations managers build their first ones themselves. Help becomes useful when the workflow branches a lot, handles important data or needs proper error handling and alerts.",
       },
     ],
-    services: ["operations", "custom-build", "web-apps-and-saas"],
+    services: ["business-process-automation", "custom-build", "web-apps-and-saas"],
   },
   // ---------------------------------------------------------------------------
   {
@@ -1012,7 +1013,7 @@ const baseGuides: Guide[] = [
         heading: "Start with a free audit",
         paragraphs: [
           "If you want a second opinion on which of these fits your business, book a free 30-minute audit at /contact. We go through a normal week with you, list what is worth automating, and tell you plainly what is not.",
-          "Related services: connected workflows in n8n, Make and Zapier at /services/custom-build, back-office automation at /services/operations, and lead follow-up at /services/sales-and-leads.",
+          "Related services: connected workflows in n8n, Make and Zapier at /services/custom-build, back-office automation at /services/business-process-automation, and lead follow-up at /services/sales-and-leads.",
         ],
       },
     ],
@@ -1034,7 +1035,7 @@ const baseGuides: Guide[] = [
         a: "It depends on how many tools are involved and how many exceptions there are. Tool subscriptions are often modest for small volumes. Moonlab's current plans are listed on the pricing page, and you get a fixed price before any work starts.",
       },
     ],
-    services: ["custom-build", "operations", "sales-and-leads"],
+    services: ["custom-build", "business-process-automation", "sales-and-leads"],
   },
 
   // ---------------------------------------------------------------------------
@@ -1123,7 +1124,7 @@ const baseGuides: Guide[] = [
         heading: "Book a free audit",
         paragraphs: [
           "If you want to know how many calls you are missing and what to fix first, book a free 30-minute audit at /contact. We look at your call flow and booking path and give you a short list of changes, whether or not you work with us.",
-          "Related services: missed-call text back and AI voice agents at /services/voice-and-calls, booking and reminder workflows at /services/operations, and booking-ready websites at /services/web-development.",
+          "Related services: missed-call text back and AI voice agents at /services/voice-and-calls, booking and reminder workflows at /services/business-process-automation, and booking-ready websites at /services/web-development.",
         ],
       },
     ],
@@ -1145,7 +1146,7 @@ const baseGuides: Guide[] = [
         a: "Reminders help because most no-shows are people who simply forgot. A reminder with an easy reschedule option turns some of those into changed bookings you can refill. Track your own no-show count before and after to see the effect for your business.",
       },
     ],
-    services: ["voice-and-calls", "operations", "web-development"],
+    services: ["voice-and-calls", "business-process-automation", "web-development"],
   },
 
   // ---------------------------------------------------------------------------
@@ -1294,6 +1295,7 @@ export const guides: Guide[] = [
     if (!u) return g;
     return { ...g, title: u.title ?? g.title, description: u.description ?? g.description, updated: u.updated, faqs: [...(u.faqs ?? []), ...g.faqs] };
   })
+  .map(applyPageTwo)
   .sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : 0));
 
 /** Guides to suggest under a guide: same category first, then ones sharing a service. */

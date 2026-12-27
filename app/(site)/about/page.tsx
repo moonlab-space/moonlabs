@@ -34,7 +34,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About"
-        title="The team that automates your routine work."
+        title="Moonlab: the team that automates your routine work."
         image="about-workshop"
         intro="Moonlab started by automating our own business: finding leads, replying to them, and running servers that switch to a backup on their own when something fails. Now we build the same kind of systems for other teams."
       />
@@ -86,7 +86,7 @@ export default function AboutPage() {
               <ul className="divide-y divide-border">
                 {caseStudies.map((c) => (
                   <li key={c.slug}>
-                    <Link href={`/work/${c.slug}`} className="group block px-6 py-4 transition-colors hover:bg-surface-2/50">
+                    <Link href={`/case-studies/${c.slug}`} className="group block px-6 py-4 transition-colors hover:bg-surface-2/50">
                       <span className="flex items-center justify-between font-medium">
                         {c.name}
                         <span className="text-accent transition-transform group-hover:translate-x-1">→</span>
@@ -104,7 +104,7 @@ export default function AboutPage() {
       <FilmBlock />
 
       <section className="mx-auto max-w-6xl px-6 pb-24">
-        <SectionHeading eyebrow="What we believe" title="How we work with clients." />
+        <SectionHeading eyebrow="What we believe" title="How Moonlab works with clients." />
         <div className="grid gap-5 sm:grid-cols-2">
           {values.map((v, i) => (
             <Reveal key={v.title} delay={(i % 2) * 0.08}>
@@ -119,7 +119,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-12">
-        <SectionHeading eyebrow="Toolbox" title="What we build with." intro="We pick the simplest tool that will still be reliable in a year. That means no-code where it fits and custom code where it doesn't." />
+        <SectionHeading eyebrow="Toolbox" title="What Moonlab builds with." intro="We pick the simplest tool that will still be reliable in a year. That means no-code where it fits and custom code where it doesn't." />
         <Reveal>
           <div className="flex flex-wrap gap-2">
             {stack.map((t) => (
@@ -129,7 +129,7 @@ export default function AboutPage() {
         </Reveal>
         <p className="mt-10 text-sm text-muted">
           See what we&apos;ve built on the{" "}
-          <Link href="/work" className="text-accent hover:underline underline-offset-4">
+          <Link href="/case-studies" className="text-accent hover:underline underline-offset-4">
             work page
           </Link>
           .

@@ -37,6 +37,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   const ind = industryDetails.find((i) => i.slug === slug);
   if (!ind) notFound();
   const study = caseStudies.find((c) => c.slug === ind.caseStudy);
+  const target = industrySeo[ind.slug];
   const related = ind.services.map((s) => services.find((x) => x.slug === s)!).filter(Boolean);
 
   return (
@@ -48,10 +49,10 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           { name: ind.name, path: `/industries/${ind.slug}` },
         ])}
       />
-      <PageHeader eyebrow={`Solutions · ${ind.name}`} title={industrySeo[ind.slug]?.heading ?? ind.headline} intro={ind.intro} image={pictureFor(`industry-${ind.slug}`)} />
+      <PageHeader eyebrow={`Solutions · ${ind.name}`} title={target?.heading ?? ind.headline} intro={target?.intro ?? ind.intro} image={pictureFor(`industry-${ind.slug}`)} />
 
       <section className="mx-auto max-w-6xl px-6 pb-24">
-        <SectionHeading eyebrow="What we usually find" title="Where the hours go." />
+        <SectionHeading eyebrow="What we usually find" title={target?.sections?.problems ?? "Where the hours go."} />
         <div className="grid gap-4 md:grid-cols-3">
           {ind.pains.map((p, i) => (
             <Reveal key={p} delay={i * 0.08}>
@@ -65,7 +66,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-24">
-        <SectionHeading eyebrow="What we automate" title="Four automations we usually start with." />
+        <SectionHeading eyebrow="What we automate" title={target?.sections?.included ?? "Four automations we usually start with."} />
         <div className="grid gap-5 sm:grid-cols-2">
           {ind.automations.map((a, i) => (
             <Reveal key={a.title} delay={(i % 2) * 0.08}>
@@ -85,12 +86,12 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         <div>
           <SectionHeading
             eyebrow="A typical first project"
-            title="One workflow from start to finish."
+            title={target?.sections?.process ?? "One workflow from start to finish."}
             intro="A sensible place to start. It affects revenue directly and usually goes live in a couple of weeks."
           />
           {study && (
             <Link
-              href={`/work/${study.slug}`}
+              href={`/case-studies/${study.slug}`}
               className="group block rounded-2xl border border-border bg-surface/80 p-6 backdrop-blur-sm transition-colors hover:border-accent/40"
             >
               <p className="font-mono text-xs uppercase tracking-widest text-muted">Related case study</p>

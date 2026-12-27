@@ -9,7 +9,7 @@ import { MiniOrbit } from "@/components/ui/MiniOrbit";
 import { caseStudies } from "@/lib/content/company";
 
 export const metadata: Metadata = pageMeta(
-  "/work",
+  "/case-studies",
   "AI automation case studies",
   "Automation systems we have built and run, including lead generation, inbox automation and a multi-profile browser tool.", "page-work",
 );
@@ -21,13 +21,13 @@ export default function WorkPage() {
         eyebrow="Case studies"
         title="Automation case studies: systems we built and still run."
         image="page-work"
-        intro="We automate our own business first. These are systems we designed and built, and we still use them every day."
+        intro="These automation case studies come from our own business, because we automate that first. We designed and built each system, and we still use them every day."
       />
       <section className="mx-auto max-w-6xl px-6 pb-28 space-y-6">
         {caseStudies.map((c, i) => (
           <Reveal key={c.slug} delay={0.05 * i}>
             <Link
-              href={`/work/${c.slug}`}
+              href={`/case-studies/${c.slug}`}
               className="group block rounded-3xl border border-border bg-surface/80 p-8 backdrop-blur-sm transition-colors hover:border-accent/40 sm:p-10"
             >
               {pictureFor(`work-${c.slug}`) && (

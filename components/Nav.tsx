@@ -27,7 +27,7 @@ type MenuLink = { href: string; label: string; desc?: string; img?: string };
 
 const RESOURCE_IMAGES: Record<string, string> = {
   "/how-it-works": "/images/process-path.webp",
-  "/work": "/images/page-work.webp",
+  "/case-studies": "/images/page-work.webp",
   "/guides": "/images/page-guides.webp",
   "/integrations": "/images/page-integrations.webp",
   "/website-checker": "/images/guide-website-audit-checklist-small-business.webp",
@@ -173,7 +173,7 @@ function SolutionsPanel() {
         { href: "/industries", label: "Browse all industries" },
         { href: "/contact", label: "Book a free audit" },
       ]}
-      feature={{ item: { href: `/work/${featured.slug}`, label: featured.name, desc: featured.summary.split(".")[0] + ".", img: `/images/work-${featured.slug}.webp` }, tag: "Case study" }}
+      feature={{ item: { href: `/case-studies/${featured.slug}`, label: featured.name, desc: featured.summary.split(".")[0] + ".", img: `/images/work-${featured.slug}.webp` }, tag: "Case study" }}
     />
   );
 }

@@ -8,7 +8,7 @@ import { faqs } from "@/lib/content/company";
 
 export const metadata: Metadata = pageMeta(
   "/faq",
-  "FAQ",
+  "AI automation FAQ: pricing, timelines and data",
   "Answers to common questions about Moonlab: pricing, timelines, data security, the tools we use, ownership and what happens after an automation goes live.", "page-faq",
 );
 
@@ -27,8 +27,8 @@ export default function FaqPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHeader
         eyebrow="FAQ"
-        title="Frequently asked questions" image="page-faq"
-        intro="Pricing, timelines, data security and what happens when something breaks. If yours isn't here, ask us."
+        title="AI automation questions, answered." image="page-faq"
+        intro="The AI automation questions owners ask us most: pricing, timelines, data security and what happens when something breaks. If yours isn't here, ask us."
       />
       <section className="mx-auto max-w-4xl px-6 pb-24 space-y-14">
         {faqs.map((g, i) => (

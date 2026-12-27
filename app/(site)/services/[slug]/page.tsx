@@ -66,6 +66,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     .sort((a, b) => a.services.indexOf(service.slug) - b.services.indexOf(service.slug))
     .slice(0, 6);
   const faqs = [...(serviceQuestions[slug] ?? []), ...detail.faqs];
+  const h = serviceSeo[slug]?.sections;
   const relatedIndustries = industryDetails.filter((i) => i.services.includes(slug));
 
   return (
@@ -83,14 +84,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <PageHeader
         eyebrow={`${category.name} · ${isAutomation ? "Live in" : "Timeline"} ${detail.setup}`}
         title={serviceSeo[service.slug]?.heading ?? serviceTitle(service)}
-        intro={service.short}
+        intro={serviceSeo[slug]?.intro ?? service.short}
         accentColor={service.color}
         image={pictureFor(`svc-${service.slug}`)}
       />
 
       {/* Problems */}
       <section className="mx-auto max-w-6xl px-6 pb-24">
-        <SectionHeading eyebrow="Common problems" title="What we usually hear." />
+        <SectionHeading eyebrow="Common problems" title={h?.problems ?? "What we usually hear."} />
         <div className="grid gap-5 md:grid-cols-3">
           {detail.pains.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08}>
@@ -111,7 +112,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <div>
           <SectionHeading
             eyebrow={category.itemsLabel}
-            title={isAutomation ? `${service.items.length} things that can run on their own.` : `${service.items.length} ways we can help.`}
+            title={h?.included ?? (isAutomation ? `${service.items.length} things that can run on their own.` : `${service.items.length} ways we can help.`)}
           />
           <ul className="space-y-3">
             {service.items.map((item, i) => (
@@ -158,7 +159,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {/* Cost + related guides */}
       <section className="mx-auto max-w-6xl px-6 pb-24 grid gap-12 lg:grid-cols-2">
         <div>
-          <SectionHeading eyebrow="Pricing" title="What it costs." />
+          <SectionHeading eyebrow="Pricing" title={h?.cost ?? "What it costs."} />
           {isAutomation ? (
             <ul className="space-y-3">
               {plans.map((p) => (
@@ -179,7 +180,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </p>
           )}
           <p className="mt-4 text-sm text-muted">
-            Every project starts with a free 30-minute audit. <Link href="/pricing" className="text-accent hover:underline">See full pricing</Link>
+            Every project starts with a free 30-minute audit. <Link href="/pricing" className="text-accent hover:underline">See full pricing</Link> or read our{" "}
+            <Link href="/case-studies" className="text-accent hover:underline">automation case studies</Link>.
           </p>
         </div>
         {relatedGuides.length > 0 && (
@@ -204,7 +206,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {/* FAQ + industries */}
       <section className="mx-auto max-w-6xl px-6 pb-24 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div>
-          <SectionHeading eyebrow="Questions" title="Common questions." />
+          <SectionHeading eyebrow="Questions" title={h?.questions ?? "Common questions."} />
           <Accordion items={faqs} />
         </div>
         {relatedIndustries.length > 0 && (

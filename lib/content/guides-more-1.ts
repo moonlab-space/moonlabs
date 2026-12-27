@@ -354,7 +354,7 @@ export const moreGuides1: Guide[] = [
         a: "It is when an AI states something false as if it were true, such as an invented fact or source. Reduce the risk by supplying the facts yourself and checking anything important.",
       },
     ],
-    services: ["operations", "customer-support", "marketing"],
+    services: ["business-process-automation", "customer-support", "marketing"],
     category: "Automation & AI",
   },
   // ---------------------------------------------------------------------------
@@ -483,7 +483,7 @@ export const moreGuides1: Guide[] = [
         a: "Costs come from AI model usage, the platform and the build effort, and they vary widely. Check current vendor pricing and cap usage so a loop cannot run up a bill.",
       },
     ],
-    services: ["operations", "custom-build", "sales-and-leads"],
+    services: ["business-process-automation", "custom-build", "sales-and-leads"],
     category: "Automation & AI",
   },
   // ---------------------------------------------------------------------------
@@ -604,7 +604,7 @@ export const moreGuides1: Guide[] = [
         a: "Start with a frequent, low-risk task that is easy to check, such as drafting replies to enquiries for approval. Avoid money movement and promises until you trust the setup.",
       },
     ],
-    services: ["operations", "custom-build", "customer-support"],
+    services: ["business-process-automation", "custom-build", "customer-support"],
     category: "Automation & AI",
   },
   // ---------------------------------------------------------------------------
@@ -712,7 +712,7 @@ export const moreGuides1: Guide[] = [
         a: "Often a simple automation with one AI step is enough. Consider agentic AI only for tasks whose steps vary and where mistakes are cheap to reverse.",
       },
     ],
-    services: ["operations", "customer-support"],
+    services: ["business-process-automation", "customer-support"],
     category: "Automation & AI",
   },
   // ---------------------------------------------------------------------------
@@ -944,7 +944,7 @@ export const moreGuides1: Guide[] = [
         heading: "Checks every workflow should have",
         paragraphs: [
           "Whatever you build, add four things. First, an error alert that tells a named person when a run fails. Second, a log of what happened. Third, an approval step before anything goes to a customer or moves money. Fourth, a note saying who owns the workflow and what it does.",
-          "Start small, run it with a person checking for a couple of weeks, and only then let it run alone. If you would like help choosing and building the first one, our free audit at /contact is a good way in, and /services/operations explains how we work.",
+          "Start small, run it with a person checking for a couple of weeks, and only then let it run alone. If you would like help choosing and building the first one, our free audit at /contact is a good way in, and /services/business-process-automation explains how we work.",
         ],
       },
     ],
@@ -966,7 +966,7 @@ export const moreGuides1: Guide[] = [
         a: "Yes, for example by sending duplicates or acting on wrong data. Add error alerts, logs, checks for duplicates and human approval for risky steps.",
       },
     ],
-    services: ["operations", "sales-and-leads", "finance-and-hr"],
+    services: ["business-process-automation", "sales-and-leads", "finance-and-hr"],
     category: "Automation & AI",
   },
   // ---------------------------------------------------------------------------
@@ -1062,7 +1062,7 @@ export const moreGuides1: Guide[] = [
         heading: "Common mistakes",
         paragraphs: [
           "Automating a broken process just makes the mistakes faster, so fix the process first. Skipping exception handling leaves cases stuck without anyone knowing. Building in one person's personal account means the workflow disappears when they leave. And launching without a person checking early output is the quickest route to a customer-facing error.",
-          "If you want help mapping and picking, the free automation audit at /contact covers exactly these steps, and /services/operations describes our process work.",
+          "If you want help mapping and picking, the free automation audit at /contact covers exactly these steps, and /services/business-process-automation describes our process work.",
         ],
       },
     ],
@@ -1084,7 +1084,7 @@ export const moreGuides1: Guide[] = [
         a: "Compare time per task, response times and error counts before and after, and weigh the saving against build and running costs.",
       },
     ],
-    services: ["operations", "custom-build", "data-and-analytics"],
+    services: ["business-process-automation", "custom-build", "data-and-analytics"],
     category: "Automation & AI",
   },
   // ---------------------------------------------------------------------------
@@ -1208,7 +1208,7 @@ export const moreGuides1: Guide[] = [
         a: "It depends on the vendor and the data. Check where data is processed, how long it is kept and whether it trains models, and avoid sending more than you need.",
       },
     ],
-    services: ["operations", "finance-and-hr", "data-and-analytics"],
+    services: ["business-process-automation", "finance-and-hr", "data-and-analytics"],
     category: "Automation & AI",
   },
   // ---------------------------------------------------------------------------
@@ -1324,7 +1324,7 @@ export const moreGuides1: Guide[] = [
         a: "Your email provider's rules, a helpdesk, or an automation platform like Zapier, Make or n8n can all do parts of it. Check each tool's current features.",
       },
     ],
-    services: ["customer-support", "operations", "sales-and-leads"],
+    services: ["customer-support", "business-process-automation", "sales-and-leads"],
     category: "Automation & AI",
   },
   // ---------------------------------------------------------------------------
@@ -1452,7 +1452,7 @@ export const moreGuides1: Guide[] = [
         a: "No. It is a general checklist. Laws and guidance change, so consult a qualified adviser and the official regulator before making decisions.",
       },
     ],
-    services: ["operations", "custom-build", "data-and-analytics"],
+    services: ["business-process-automation", "custom-build", "data-and-analytics"],
     category: "Automation & AI",
   },
   // ---------------------------------------------------------------------------
@@ -1577,7 +1577,7 @@ export const moreGuides1: Guide[] = [
         a: "Choose cloud if you do not want to manage a server. Choose self-hosting for data control and if you have the skills to maintain it.",
       },
     ],
-    services: ["cloud-and-devops", "operations", "custom-build"],
+    services: ["cloud-and-devops", "business-process-automation", "custom-build"],
     category: "Automation & AI",
   },
   // ---------------------------------------------------------------------------
@@ -1699,7 +1699,7 @@ export const moreGuides1: Guide[] = [
         a: "Texting has stricter consent rules than email, such as the TCPA in the US and PECR in the UK. Get consent on your form and take advice. This is not legal advice.",
       },
     ],
-    services: ["sales-and-leads", "voice-and-calls", "operations"],
+    services: ["sales-and-leads", "voice-and-calls", "business-process-automation"],
     category: "Sales & marketing",
   },
   // ---------------------------------------------------------------------------
@@ -1821,7 +1821,7 @@ export const moreGuides1: Guide[] = [
         a: "It can if messages are too frequent, impersonal or keep going after a reply. Add stop rules, check consent and keep a person in charge of key conversations.",
       },
     ],
-    services: ["sales-and-leads", "operations", "marketing"],
+    services: ["sales-and-leads", "business-process-automation", "marketing"],
     category: "Sales & marketing",
   },
   // ---------------------------------------------------------------------------
@@ -1943,7 +1943,7 @@ export const moreGuides1: Guide[] = [
         a: "Yes, but it takes effort. Make sure the tool lets you export contacts, deals and notes, and avoid over-building automations that are hard to move.",
       },
     ],
-    services: ["sales-and-leads", "operations", "data-and-analytics"],
+    services: ["sales-and-leads", "business-process-automation", "data-and-analytics"],
     category: "Sales & marketing",
   },
   // ---------------------------------------------------------------------------
@@ -2059,7 +2059,7 @@ export const moreGuides1: Guide[] = [
         a: "Often yes. Rules like the TCPA in the US and PECR in the UK set conditions for texts. Get clear consent, include an opt-out and take advice. This is not legal advice.",
       },
     ],
-    services: ["sales-and-leads", "marketing", "operations"],
+    services: ["sales-and-leads", "marketing", "business-process-automation"],
     category: "Sales & marketing",
   },
   // ---------------------------------------------------------------------------
@@ -2426,7 +2426,7 @@ export const moreGuides1: Guide[] = [
         a: "Consistency matters more than volume. Choose a pace you can keep, such as two to four posts a week, and increase only if it brings results.",
       },
     ],
-    services: ["content-and-social", "marketing", "operations"],
+    services: ["content-and-social", "marketing", "business-process-automation"],
     category: "Sales & marketing",
   },
   // ---------------------------------------------------------------------------
@@ -2665,7 +2665,7 @@ export const moreGuides1: Guide[] = [
         a: "Be careful. Always offering a discount trains shoppers to abandon carts. Try a first message with no offer and keep any incentive for a later message or larger carts.",
       },
     ],
-    services: ["e-commerce", "marketing", "operations"],
+    services: ["e-commerce", "marketing", "business-process-automation"],
     category: "Sales & marketing",
   },
   // ---------------------------------------------------------------------------
@@ -2786,7 +2786,7 @@ export const moreGuides1: Guide[] = [
         a: "Set a workflow that triggers when inventory falls below a threshold and sends a message to you or your supplier, or adds a row to a reorder sheet.",
       },
     ],
-    services: ["e-commerce", "operations", "marketing"],
+    services: ["e-commerce", "business-process-automation", "marketing"],
     category: "Sales & marketing",
   },
   // ---------------------------------------------------------------------------

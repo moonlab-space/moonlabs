@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/guides", priority: 0.8, freq: "weekly" },
     { path: "/industries", priority: 0.7, freq: "monthly" },
     { path: "/how-it-works", priority: 0.7, freq: "monthly" },
-    { path: "/work", priority: 0.7, freq: "monthly" },
+    { path: "/case-studies", priority: 0.7, freq: "monthly" },
     { path: "/integrations", priority: 0.6, freq: "monthly" },
     { path: "/roi-calculator", priority: 0.6, freq: "yearly" },
     { path: "/website-checker", priority: 0.8, freq: "monthly" },
@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/terms", priority: 0.2, freq: "yearly" },
     ...services.map((s) => ({ path: `/services/${s.slug}`, priority: s.category === "automation" ? 0.8 : 0.7, freq: "monthly" as const })),
     ...industryDetails.map((i) => ({ path: `/industries/${i.slug}`, priority: 0.6, freq: "monthly" as const })),
-    ...caseStudies.map((c) => ({ path: `/work/${c.slug}`, priority: 0.6, freq: "yearly" as const })),
+    ...caseStudies.map((c) => ({ path: `/case-studies/${c.slug}`, priority: 0.6, freq: "yearly" as const })),
     ...guides.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.7, freq: "monthly" as const, modified: g.updated ?? g.published })),
   ];
   return entries.map((e) => ({

@@ -54,7 +54,7 @@ export const serviceQuestions: Record<string, AccordionItem[]> = {
       a: "Complaints, refunds outside your rules, anything legal or medical, and any customer who asks for a human. Automation should make those cases reach your team sooner.",
     },
   ],
-  operations: [
+  "business-process-automation": [
     {
       q: "What is business process automation?",
       a: "Business process automation means software carries out the repeated steps of a job, such as moving data between tools, asking for an approval or sending a report. People keep the decisions.",

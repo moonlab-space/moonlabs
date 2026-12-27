@@ -13,6 +13,10 @@ export type SeoTarget = {
   description: string;
   /** The page's main heading (H1). Industry menus and cards keep using `headline` from industries.ts. */
   heading: string;
+  /** First paragraph under the heading; it should contain the main phrase. Falls back to the page's own intro. */
+  intro?: string;
+  /** Subheadings with the related searches. Pages without them use the general ones. */
+  sections?: { problems: string; included: string; process?: string; cost?: string; questions?: string };
 };
 
 export const serviceSeo: Record<string, SeoTarget> = {
@@ -44,12 +48,20 @@ export const serviceSeo: Record<string, SeoTarget> = {
       "An AI receptionist that answers calls, books appointments and texts back missed callers, day and night. Set up in your own phone and calendar accounts.",
     heading: "AI receptionist and phone answering",
   },
-  operations: {
+  "business-process-automation": {
     keywords: ["business process automation", "business automation", "workflow automation services"],
     title: "Business Process Automation Services | Moonlab",
     description:
       "Business process automation for small and mid-sized businesses in the US, UK and Europe: approvals, data entry, reports and handovers that run on their own.",
     heading: "Business process automation",
+    intro:
+      "Business process automation takes the back-office work nobody wants to do by hand, such as invoices, data entry, approvals and reminders, and runs it for you. We build it in your own accounts and a person checks anything unusual.",
+    sections: {
+      problems: "Signs you need business process automation.",
+      included: "Business processes we automate.",
+      cost: "What business process automation costs.",
+      questions: "Business and workflow automation questions.",
+    },
   },
   "finance-and-hr": {
     keywords: ["accounts payable automation", "invoice automation", "payroll automation", "hr automation"],
@@ -78,6 +90,14 @@ export const serviceSeo: Record<string, SeoTarget> = {
     description:
       "A website development company for small businesses in the US, UK and Europe. Fast, mobile-first sites built to bring in enquiries, with SEO basics done.",
     heading: "Website development for small businesses",
+    intro:
+      "Website development for small businesses that need enquiries, not just a nice page. We plan, design and build a fast site that works on phones, at a fixed price from $900, in accounts you own.",
+    sections: {
+      problems: "Why small business websites lose customers.",
+      included: "Website development services we offer.",
+      cost: "What small business website development costs.",
+      questions: "Small business website questions.",
+    },
   },
   "app-development": {
     keywords: ["app development company", "mobile app development company", "flutter app development company"],
@@ -85,6 +105,14 @@ export const serviceSeo: Record<string, SeoTarget> = {
     description:
       "Mobile app development for iOS and Android, built once and shipped to both stores. For startups and small businesses in the US, UK and Europe.",
     heading: "Mobile app development for iOS and Android",
+    intro:
+      "Mobile app development for small businesses and startups: one app, built once and shipped to both the App Store and Google Play. You get a first version that does the important things well, then a plan for the next one.",
+    sections: {
+      problems: "When a business needs a mobile app.",
+      included: "Mobile apps we develop.",
+      cost: "What mobile app development costs.",
+      questions: "Mobile app development questions.",
+    },
   },
   "web-apps-and-saas": {
     keywords: ["saas development company", "web application development", "custom web app development"],
@@ -141,6 +169,14 @@ export const serviceSeo: Record<string, SeoTarget> = {
     description:
       "A Google Ads and Facebook ads agency for small businesses: campaigns measured by the leads and sales they bring back, with conversion tracking set up properly.",
     heading: "Google Ads and Meta ads management",
+    intro:
+      "Google Ads and Meta ads management for small businesses, measured by the leads and sales it brings back. We fix the tracking first, then build campaigns around the searches and people that buy.",
+    sections: {
+      problems: "Why Google and Facebook ads lose money.",
+      included: "Google Ads and Meta ads services.",
+      cost: "What Google Ads management costs.",
+      questions: "Google Ads and Facebook ads questions.",
+    },
   },
   "content-and-social": {
     keywords: ["content marketing agency", "social media management services", "content writing services"],
@@ -186,6 +222,13 @@ export const industrySeo: Record<string, SeoTarget> = {
     description:
       "Marketing agency automation: automated client reporting, onboarding, approvals and outbound for your own agency, so the team spends time on client work.",
     heading: "Marketing agency automation for less time on reports.",
+    intro:
+      "Marketing agency automation takes over the steps you repeat for every client: onboarding, client reporting and approvals. Your team keeps the thinking, and the copy-paste between tools stops.",
+    sections: {
+      problems: "Where marketing agencies lose hours.",
+      included: "Client reporting, onboarding and approval automation.",
+      process: "Automated client reporting, from start to finish.",
+    },
   },
   "law-firms": {
     keywords: ["law firm automation", "legal document automation", "legal intake automation"],

@@ -116,6 +116,6 @@ export const agencyGuide: Guide = {
       a: "A single standard automation usually takes one to two weeks from the first call to running. Projects with several tools, AI steps or approvals take longer, and the date should be in the written scope.",
     },
   ],
-  services: ["operations", "custom-build", "sales-and-leads"],
+  services: ["business-process-automation", "custom-build", "sales-and-leads"],
   category: "Automation & AI",
 };

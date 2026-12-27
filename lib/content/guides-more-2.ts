@@ -125,7 +125,7 @@ export const moreGuides2: Guide[] = [
         a: "Yes, through the API. A good setup limits what the bot can say, logs every chat and hands over to a person for anything it cannot answer.",
       },
     ],
-    services: ["customer-support", "sales-and-leads", "operations"],
+    services: ["customer-support", "sales-and-leads", "business-process-automation"],
     category: "Sales & marketing",
   },
   // ---------------------------------------------------------------------------
@@ -227,7 +227,7 @@ export const moreGuides2: Guide[] = [
       {
         heading: "How Moonlab can help",
         paragraphs: [
-          "We build bill capture, checks and approval flows inside your own accounts, with a person approving every payment. See /services/finance-and-hr and /services/operations for how we work.",
+          "We build bill capture, checks and approval flows inside your own accounts, with a person approving every payment. See /services/finance-and-hr and /services/business-process-automation for how we work.",
           "A free 30-minute automation audit at /contact will show whether this is worth doing for your volume of bills.",
         ],
       },
@@ -254,7 +254,7 @@ export const moreGuides2: Guide[] = [
         a: "It is good on clear documents and weaker on scans, handwriting and unusual layouts. That is why a check step and a person reviewing flagged bills matter.",
       },
     ],
-    services: ["finance-and-hr", "operations", "custom-build"],
+    services: ["finance-and-hr", "business-process-automation", "custom-build"],
     category: "Finance & operations",
   },
   // ---------------------------------------------------------------------------
@@ -392,7 +392,7 @@ export const moreGuides2: Guide[] = [
         a: "Not always. Many integrations are free or included. A connector tool helps when you need custom logic. Check current pricing for each.",
       },
     ],
-    services: ["finance-and-hr", "operations", "custom-build"],
+    services: ["finance-and-hr", "business-process-automation", "custom-build"],
     category: "Finance & operations",
   },
   // ---------------------------------------------------------------------------
@@ -516,7 +516,7 @@ export const moreGuides2: Guide[] = [
         a: "Resend it with the link, confirm the right email address, and give a new due date if fair. Keep a record of what was sent.",
       },
     ],
-    services: ["finance-and-hr", "operations", "custom-build"],
+    services: ["finance-and-hr", "business-process-automation", "custom-build"],
     category: "Finance & operations",
   },
   // ---------------------------------------------------------------------------
@@ -635,7 +635,7 @@ export const moreGuides2: Guide[] = [
       {
         heading: "How Moonlab can help",
         paragraphs: [
-          "We build onboarding flows on the tools you already use, with a person approving the sensitive steps. See /services/finance-and-hr and /services/operations. Related reading: /guides/business-process-automation-guide.",
+          "We build onboarding flows on the tools you already use, with a person approving the sensitive steps. See /services/finance-and-hr and /services/business-process-automation. Related reading: /guides/business-process-automation-guide.",
           "A free 30-minute automation audit at /contact will help you decide where to start.",
         ],
       },
@@ -662,7 +662,7 @@ export const moreGuides2: Guide[] = [
         a: "A basic version can be live in days. Most of the time goes into agreeing the checklist, not building it.",
       },
     ],
-    services: ["finance-and-hr", "operations", "custom-build"],
+    services: ["finance-and-hr", "business-process-automation", "custom-build"],
     category: "Finance & operations",
   },
   // ---------------------------------------------------------------------------
@@ -762,7 +762,7 @@ export const moreGuides2: Guide[] = [
       {
         heading: "How Moonlab can help",
         paragraphs: [
-          "We connect scheduling, time tracking and payroll tools and add the reminders and approvals that your team needs. See /services/operations and /services/finance-and-hr. Related: /guides/hr-onboarding-automation.",
+          "We connect scheduling, time tracking and payroll tools and add the reminders and approvals that your team needs. See /services/business-process-automation and /services/finance-and-hr. Related: /guides/hr-onboarding-automation.",
           "A free 30-minute automation audit at /contact will show whether a custom setup is worth it, or whether an off the shelf scheduling app is enough.",
         ],
       },
@@ -789,7 +789,7 @@ export const moreGuides2: Guide[] = [
         a: "Yes. Approved timesheets can be passed to payroll each period. Check what your payroll tool supports.",
       },
     ],
-    services: ["operations", "finance-and-hr", "custom-build"],
+    services: ["business-process-automation", "finance-and-hr", "custom-build"],
     category: "Finance & operations",
   },
   // ---------------------------------------------------------------------------
@@ -911,7 +911,7 @@ export const moreGuides2: Guide[] = [
       {
         heading: "How Moonlab can help",
         paragraphs: [
-          "We build weekly reports from your accounting, CRM and website tools in your own accounts. See /services/data-and-analytics and /services/operations.",
+          "We build weekly reports from your accounting, CRM and website tools in your own accounts. See /services/data-and-analytics and /services/business-process-automation.",
           "A free 30-minute automation audit at /contact will help you choose the numbers worth tracking.",
         ],
       },
@@ -938,7 +938,7 @@ export const moreGuides2: Guide[] = [
         a: "Write down definitions, add range checks and alert someone when a source fails.",
       },
     ],
-    services: ["data-and-analytics", "operations", "custom-build"],
+    services: ["data-and-analytics", "business-process-automation", "custom-build"],
     category: "Finance & operations",
   },
   // ---------------------------------------------------------------------------
@@ -1051,7 +1051,7 @@ export const moreGuides2: Guide[] = [
       {
         heading: "How Moonlab can help",
         paragraphs: [
-          "We connect enquiry forms, quote templates, calendars and invoices so a quote goes out quickly and a person still sets the price. See /services/sales-and-leads and /services/operations.",
+          "We connect enquiry forms, quote templates, calendars and invoices so a quote goes out quickly and a person still sets the price. See /services/sales-and-leads and /services/business-process-automation.",
           "A free 30-minute automation audit at /contact will show where quotes slow down in your business.",
         ],
       },
@@ -1078,7 +1078,7 @@ export const moreGuides2: Guide[] = [
         a: "Not always. Many trades use a template and a form with a few automations. Dedicated software is worth it as volume grows. Check current pricing.",
       },
     ],
-    services: ["sales-and-leads", "operations", "custom-build"],
+    services: ["sales-and-leads", "business-process-automation", "custom-build"],
     category: "Finance & operations",
   },
   // ---------------------------------------------------------------------------
@@ -1217,7 +1217,7 @@ export const moreGuides2: Guide[] = [
         a: "They fill cancelled slots quickly by offering them to waiting customers automatically.",
       },
     ],
-    services: ["customer-support", "voice-and-calls", "operations"],
+    services: ["customer-support", "voice-and-calls", "business-process-automation"],
     category: "Finance & operations",
   },
   // ---------------------------------------------------------------------------
@@ -3091,7 +3091,7 @@ export const moreGuides2: Guide[] = [
         a: "Many small teams use both: a short email for the habit and a dashboard for detail.",
       },
     ],
-    services: ["data-and-analytics", "database-management", "operations"],
+    services: ["data-and-analytics", "database-management", "business-process-automation"],
     category: "Apps, data & cloud",
   },
   // ---------------------------------------------------------------------------
@@ -3580,7 +3580,7 @@ export const moreGuides2: Guide[] = [
         a: "Not alone. Keep a separate copy elsewhere and know how to restore.",
       },
     ],
-    services: ["cloud-and-devops", "database-management", "operations"],
+    services: ["cloud-and-devops", "database-management", "business-process-automation"],
     category: "Apps, data & cloud",
   },
 ];

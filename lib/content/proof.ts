@@ -16,7 +16,7 @@ export type Testimonial = {
   company: string;
   /** Optional photo under /public, e.g. "/people/jane.jpg". */
   photo?: string;
-  /** Optional link to the related case study, e.g. "/work/leadpilot". */
+  /** Optional link to the related case study, e.g. "/case-studies/leadpilot". */
   caseStudy?: string;
 };
 

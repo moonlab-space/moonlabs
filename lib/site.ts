@@ -64,7 +64,7 @@ export const mainNav: NavItem[] = [
 
 export const resourceLinks: NavLink[] = [
   { href: "/how-it-works", label: "How we work", desc: "Five steps from free audit to monthly care" },
-  { href: "/work", label: "Case studies", desc: "Systems we built and still run" },
+  { href: "/case-studies", label: "Case studies", desc: "Systems we built and still run" },
   { href: "/guides", label: "Guides", desc: "Practical how-tos on automation, booking and websites" },
   { href: "/integrations", label: "Integrations", desc: "The tools we connect, and what we do with each" },
   { href: "/website-checker", label: "Website checker", desc: "Free: your site's speed, mobile and SEO from Google's data" },
@@ -201,7 +201,7 @@ const automation: Omit<Service, "category">[] = [
     ],
   },
   {
-    slug: "operations",
+    slug: "business-process-automation",
     name: "Operations",
     short: "The back-office work nobody wants to do by hand.",
     color: "#6fb8ff",

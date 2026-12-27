@@ -32,6 +32,10 @@ const nextConfig: NextConfig = {
       // The share image used to be generated at /opengraph-image; it is a static .jpg now. Old shares and
       // Google still ask for the old address.
       { source: "/opengraph-image", destination: "/opengraph-image.jpg", permanent: true },
+      // Clearer addresses, December 2026.
+      { source: "/services/operations", destination: "/services/business-process-automation", permanent: true },
+      { source: "/work", destination: "/case-studies", permanent: true },
+      { source: "/work/:slug", destination: "/case-studies/:slug", permanent: true },
     ];
   },
 };

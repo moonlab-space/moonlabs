@@ -48,7 +48,7 @@ export const serviceIcons: Record<string, LucideIcon> = {
   marketing: Megaphone,
   "customer-support": Headset,
   "voice-and-calls": PhoneCall,
-  operations: Settings2,
+  "business-process-automation": Settings2,
   "finance-and-hr": Wallet,
   "e-commerce": ShoppingCart,
   "custom-build": Wrench,
@@ -86,7 +86,7 @@ export const industryIcons: Record<string, LucideIcon> = {
 
 export const resourceIcons: Record<string, LucideIcon> = {
   "/how-it-works": Route,
-  "/work": FileText,
+  "/case-studies": FileText,
   "/guides": BookOpen,
   "/integrations": Plug,
   "/website-checker": Gauge,

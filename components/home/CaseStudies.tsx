@@ -12,13 +12,13 @@ export function CaseStudies() {
         eyebrow="Case studies"
         title="Systems we built and still run."
         intro="We automate our own operations first, so the methods we offer clients are already running in production."
-        link={{ href: "/work", label: "All case studies" }}
+        link={{ href: "/case-studies", label: "All case studies" }}
       />
       <div className="overflow-hidden rounded-2xl border border-border bg-surface/70 backdrop-blur-sm">
         {caseStudies.map((c, i) => (
           <Link
             key={c.slug}
-            href={`/work/${c.slug}`}
+            href={`/case-studies/${c.slug}`}
             className={`group grid gap-6 p-6 transition-colors hover:bg-surface-2/50 sm:p-8 lg:grid-cols-[168px_1fr_1.4fr_1fr] ${
               i > 0 ? "border-t border-border" : ""
             }`}

@@ -116,7 +116,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { q: "Can we keep our existing phone number?", a: "Usually, yes. Calls are forwarded from your current number." },
     ],
   },
-  operations: {
+  "business-process-automation": {
     tags: ["Invoice reminders", "PDF to sheet", "Booking reminders"],
     pains: [
       { title: "Chasing payments by hand", body: "Overdue invoices depend on someone remembering to send an awkward email." },

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const c = caseStudies.find((x) => x.slug === slug);
   if (!c) return {};
-  return pageMeta(`/work/${c.slug}`, `${c.name} case study`, c.summary, pictureFor(`work-${c.slug}`));
+  return pageMeta(`/case-studies/${c.slug}`, `${c.name} case study`, c.summary, pictureFor(`work-${c.slug}`));
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -33,8 +33,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },
-          { name: "Case studies", path: "/work" },
-          { name: c.name, path: `/work/${c.slug}` },
+          { name: "Case studies", path: "/case-studies" },
+          { name: c.name, path: `/case-studies/${c.slug}` },
         ])}
       />
       <PageHeader eyebrow={`Case study · ${c.kind}`} title={c.name} intro={c.summary} accentColor={c.color} image={pictureFor(`work-${c.slug}`)} />
@@ -85,7 +85,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
       <section className="mx-auto max-w-6xl px-6 pb-12">
         <Link
-          href={`/work/${next.slug}`}
+          href={`/case-studies/${next.slug}`}
           className="group flex items-center justify-between rounded-2xl border border-border bg-surface/60 p-8 backdrop-blur-sm transition-colors hover:border-accent/40"
         >
           <div>
